@@ -1,0 +1,25 @@
+name: Kiem thu du an
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+      - name: Cai dat Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Cai thu vien
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Kiem tra cu phap
+        run: python -m compileall -q app.py src scripts
+      - name: Chay unit tests
+        run: python -m pytest -q
